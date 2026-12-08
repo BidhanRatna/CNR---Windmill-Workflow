@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+>
+
+<title>CNR Compute · Run</title>
+
+
+<style>
+
+:root {
+    --bg: #f5f6f8;
+    --panel: #ffffff;
+    --border: #e2e6ea;
+
+    --text: #17202c;
+    --muted: #6f7885;
+
+    --green: #24754d;
+    --green-bg: #edf8f2;
+
+    --red: #a23c3c;
+    --red-bg: #fdf0f0;
+
+    --yellow: #87671e;
+    --yellow-bg: #fff8e6;
+
+    --gray: #66717e;
+    --gray-bg: #eef1f4;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+
+    background:
+        var(--bg);
+
+    color:
+        var(--text);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* =====================================================
+   Header
+===================================================== */
+
+.topbar {
+    height: 68px;
+
+    background: white;
+
+    border-bottom:
+        1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 30px;
+}
+
+
+.brand {
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   Main
+===================================================== */
+
+.container {
+    max-width: 1150px;
+
+    margin: 32px auto;
+
+    padding: 0 22px;
+}
+
+
+.back {
+    color: var(--muted);
+
+    text-decoration: none;
+
+    font-size: 13px;
+}
+
+
+.title-row {
+    margin-top: 18px;
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        flex-start;
+
+    gap: 20px;
+}
+
+
+h1 {
+    margin: 0;
+
+    font-size: 28px;
+
+    letter-spacing: -.02em;
+}
+
+
+.job-id {
+    margin-top: 7px;
+
+    font-family: monospace;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   Status
+===================================================== */
+
+.status {
+    padding: 6px 10px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+
+    font-weight: 650;
+}
+
+
+.status-completed {
+    background:
+        var(--green-bg);
+
+    color:
+        var(--green);
+}
+
+
+.status-failed {
+    background:
+        var(--red-bg);
+
+    color:
+        var(--red);
+}
+
+
+.status-running,
+.status-submitted {
+    background:
+        var(--yellow-bg);
+
+    color:
+        var(--yellow);
+}
+
+
+.status-unavailable {
+    background:
+        var(--gray-bg);
+
+    color:
+        var(--gray);
+}
+
+
+/* =====================================================
+   Panels
+===================================================== */
+
+.panel {
+    margin-top: 20px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 9px;
+
+    overflow: hidden;
+}
+
+
+.panel-header {
+    padding: 16px 19px;
+
+    border-bottom:
+        1px solid var(--border);
+
+    font-weight: 650;
+}
+
+
+.panel-body {
+    padding: 20px;
+}
+
+
+/* =====================================================
+   Metrics
+===================================================== */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            minmax(0, 1fr)
+        );
+
+    gap: 12px;
+}
+
+
+.metric {
+    padding: 14px;
+
+    background:
+        #f7f8fa;
+
+    border-radius: 7px;
+}
+
+
+.metric-label {
+    color: #8a929d;
+
+    font-size: 10px;
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        .06em;
+}
+
+
+.metric-value {
+    margin-top: 6px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    word-break:
+        break-word;
+}
+
+
+/* =====================================================
+   Tables
+===================================================== */
+
+.key-value {
+    width: 100%;
+
+    border-collapse:
+        collapse;
+}
+
+
+.key-value td {
+    padding: 10px 0;
+
+    border-bottom:
+        1px solid #edf0f3;
+
+    vertical-align: top;
+}
+
+
+.key-value td:first-child {
+    width: 220px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+.key-value td:last-child {
+    font-size: 13px;
+
+    word-break:
+        break-word;
+}
+
+
+/* =====================================================
+   Links
+===================================================== */
+
+a {
+    color: #356b93;
+}
+
+
+/* =====================================================
+   Code
+===================================================== */
+
+pre {
+    margin: 0;
+
+    padding: 16px;
+
+    background: #17212d;
+
+    color: #dce5ee;
+
+    border-radius: 7px;
+
+    overflow: auto;
+
+    white-space: pre-wrap;
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    line-height: 1.55;
+}
+
+
+/* =====================================================
+   Details
+===================================================== */
+
+details {
+    border-top:
+        1px solid var(--border);
+}
+
+
+summary {
+    padding: 15px 19px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+.details-body {
+    padding:
+        0 19px 19px;
+}
+
+
+/* =====================================================
+   Errors
+===================================================== */
+
+.error-box {
+    padding: 15px;
+
+    border:
+        1px solid #efcccc;
+
+    background:
+        var(--red-bg);
+
+    color:
+        var(--red);
+
+    border-radius: 7px;
+
+    line-height: 1.5;
+}
+
+
+.dashboard-error-title {
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+
+/* =====================================================
+   Responsive
+===================================================== */
+
+@media (
+    max-width: 800px
+) {
+
+    .grid {
+        grid-template-columns:
+            repeat(
+                2,
+                1fr
+            );
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        CNR Compute
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <a
+        href="/"
+        class="back"
+    >
+        ← All runs
+    </a>
+
+
+    <div class="title-row">
+
+        <div>
+
+            <h1 id="workflowName">
+                Loading...
+            </h1>
+
+
+            <div
+                id="jobId"
+                class="job-id"
+            >
+                {{ job_id }}
+            </div>
+
+        </div>
+
+
+        <span
+            id="statusBadge"
+            class="
+                status
+                status-running
+            "
+        >
+            Loading
+        </span>
+
+    </div>
+
+
+    <!-- =================================================
+         Execution
+    ================================================== -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+            Execution
+        </div>
+
+
+        <div class="panel-body">
+
+            <div class="grid">
+
+                <div class="metric">
+
+                    <div class="metric-label">
+                        Submitted
+                    </div>
+
+                    <div
+                        id="submitted"
+                        class="metric-value"
+                    >
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-label">
+                        Started
+                    </div>
+
+                    <div
+                        id="started"
+                        class="metric-value"
+                    >
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-label">
+                        Duration
+                    </div>
+
+                    <div
+                        id="duration"
+                        class="metric-value"
+                    >
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-label">
+                        Worker
+                    </div>
+
+                    <div
+                        id="worker"
+                        class="metric-value"
+                    >
+                        —
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         Inputs
+    ================================================== -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+            Inputs
+        </div>
+
+
+        <div
+            id="inputs"
+            class="panel-body"
+        >
+            Loading...
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         Result
+    ================================================== -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+            Result
+        </div>
+
+
+        <div
+            id="result"
+            class="panel-body"
+        >
+            Waiting for result...
+        </div>
+
+
+        <details>
+
+            <summary>
+                Raw result
+            </summary>
+
+            <div class="details-body">
+
+                <pre id="rawResult">
+Waiting...
+                </pre>
+
+            </div>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Execution logs
+            </summary>
+
+            <div class="details-body">
+
+                <pre id="logs">
+Waiting...
+                </pre>
+
+            </div>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Windmill metadata
+            </summary>
+
+            <div class="details-body">
+
+                <pre id="metadata">
+Waiting...
+                </pre>
+
+            </div>
+
+        </details>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const JOB_ID =
+    "{{ job_id }}";
+
+let timer = null;
+
+
+/* =====================================================
+   Startup
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        refreshJob();
+
+        timer =
+            setInterval(
+                refreshJob,
+                2500
+            );
+    }
+);
+
+
+/* =====================================================
+   Fetch job
+===================================================== */
+
+async function refreshJob() {
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/jobs/${JOB_ID}`
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error
+                ||
+                "Unable to retrieve job."
+            );
+        }
+
+
+        renderJob(
+            data
+        );
+
+
+        if (
+            data.type ===
+            "CompletedJob"
+        ) {
+
+            clearInterval(
+                timer
+            );
+        }
+
+    }
+    catch (error) {
+
+        renderDashboardError(
+            error.message
+        );
+    }
+}
+
+
+/* =====================================================
+   Render job
+===================================================== */
+
+function renderJob(job) {
+
+    $("workflowName")
+        .textContent =
+        prettifyName(
+            job.script_path
+            ||
+            "Unknown workflow"
+        );
+
+
+    $("submitted")
+        .textContent =
+        formatDate(
+            job.created_at
+        );
+
+
+    $("started")
+        .textContent =
+        formatDate(
+            job.started_at
+        );
+
+
+    $("duration")
+        .textContent =
+        formatDuration(
+            job.duration_ms
+        );
+
+
+    $("worker")
+        .textContent =
+        job.worker
+        ||
+        "—";
+
+
+    renderObjectTable(
+        $("inputs"),
+        job.args || {}
+    );
+
+
+    if (
+        job.type ===
+        "CompletedJob"
+    ) {
+
+        let status =
+            job.success
+            ? "completed"
+            : "failed";
+
+
+        if (
+            job.result
+            &&
+            typeof job.result
+                === "object"
+            &&
+            job.result.status
+                === "failed"
+        ) {
+
+            status =
+                "failed";
+        }
+
+
+        updateStatus(
+            status
+        );
+
+
+        renderFriendlyResult(
+            job.result
+        );
+
+
+        $("rawResult")
+            .textContent =
+            JSON.stringify(
+                job.result,
+                null,
+                2
+            );
+
+
+        $("logs")
+            .textContent =
+            job.logs
+            ||
+            "No logs returned.";
+    }
+
+    else {
+
+        updateStatus(
+            "running"
+        );
+    }
+
+
+    $("metadata")
+        .textContent =
+        JSON.stringify(
+            job,
+            null,
+            2
+        );
+}
+
+
+/* =====================================================
+   Friendly results
+===================================================== */
+
+function renderFriendlyResult(
+    result
+) {
+
+    const container =
+        $("result");
+
+
+    container.innerHTML =
+        "";
+
+
+    if (
+        result === null
+        ||
+        result === undefined
+    ) {
+
+        container.textContent =
+            "No result returned.";
+
+        return;
+    }
+
+
+    if (
+        typeof result ===
+            "object"
+        &&
+        !Array.isArray(
+            result
+        )
+    ) {
+
+        renderObjectTable(
+            container,
+            result
+        );
+
+        return;
+    }
+
+
+    const value =
+        document.createElement(
+            "div"
+        );
+
+
+    value.textContent =
+        String(
+            result
+        );
+
+
+    container.appendChild(
+        value
+    );
+}
+
+
+/* =====================================================
+   Object renderer
+===================================================== */
+
+function renderObjectTable(
+    container,
+    object
+) {
+
+    container.innerHTML =
+        "";
+
+
+    const entries =
+        Object.entries(
+            object || {}
+        );
+
+
+    if (
+        entries.length === 0
+    ) {
+
+        container.textContent =
+            "No values.";
+
+        return;
+    }
+
+
+    const table =
+        document.createElement(
+            "table"
+        );
+
+
+    table.className =
+        "key-value";
+
+
+    entries.forEach(
+        ([key, value]) => {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            const keyCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            keyCell.textContent =
+                key;
+
+
+            const valueCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            if (
+                typeof value ===
+                    "string"
+                &&
+                (
+                    value.startsWith(
+                        "http://"
+                    )
+                    ||
+                    value.startsWith(
+                        "https://"
+                    )
+                )
+            ) {
+
+                const link =
+                    document.createElement(
+                        "a"
+                    );
+
+
+                link.href =
+                    value;
+
+
+                link.target =
+                    "_blank";
+
+
+                link.rel =
+                    "noopener noreferrer";
+
+
+                link.textContent =
+                    value;
+
+
+                valueCell.appendChild(
+                    link
+                );
+            }
+
+            else if (
+                value !== null
+                &&
+                typeof value ===
+                    "object"
+            ) {
+
+                valueCell.textContent =
+                    JSON.stringify(
+                        value,
+                        null,
+                        2
+                    );
+            }
+
+            else {
+
+                valueCell.textContent =
+                    String(
+                        value
+                    );
+            }
+
+
+            row.appendChild(
+                keyCell
+            );
+
+
+            row.appendChild(
+                valueCell
+            );
+
+
+            table.appendChild(
+                row
+            );
+        }
+    );
+
+
+    container.appendChild(
+        table
+    );
+}
+
+
+/* =====================================================
+   Status
+===================================================== */
+
+function updateStatus(
+    status
+) {
+
+    const badge =
+        $("statusBadge");
+
+
+    badge.className =
+        `status status-${status}`;
+
+
+    badge.textContent =
+        capitalize(
+            status
+        );
+}
+
+
+/* =====================================================
+   Dashboard error
+===================================================== */
+
+function renderDashboardError(
+    message
+) {
+
+    $("result")
+        .innerHTML =
+        `
+        <div class="error-box">
+
+            <div
+                class="dashboard-error-title"
+            >
+                Dashboard error
+            </div>
+
+            ${escapeHtml(
+                message
+            )}
+
+        </div>
+        `;
+
+
+    const badge =
+        $("statusBadge");
+
+
+    badge.className =
+        "status status-unavailable";
+
+
+    badge.textContent =
+        "Status unavailable";
+}
+
+
+/* =====================================================
+   Helpers
+===================================================== */
+
+function formatDuration(ms) {
+
+    if (
+        ms === null
+        ||
+        ms === undefined
+    ) {
+
+        return "—";
+    }
+
+
+    ms =
+        Number(ms);
+
+
+    if (ms < 1000) {
+
+        return (
+            `${Math.round(ms)} ms`
+        );
+    }
+
+
+    const seconds =
+        ms / 1000;
+
+
+    if (
+        seconds < 60
+    ) {
+
+        return (
+            `${seconds.toFixed(1)} s`
+        );
+    }
+
+
+    const minutes =
+        Math.floor(
+            seconds / 60
+        );
+
+
+    const remaining =
+        Math.round(
+            seconds % 60
+        );
+
+
+    return (
+        `${minutes}m ${remaining}s`
+    );
+}
+
+
+function formatDate(value) {
+
+    if (!value) {
+
+        return "—";
+    }
+
+
+    return new Date(
+        value
+    ).toLocaleString();
+}
+
+
+function prettifyName(path) {
+
+    return path
+        .split("/")
+        .pop()
+        .replaceAll(
+            "_",
+            " "
+        )
+        .replaceAll(
+            "-",
+            " "
+        )
+        .replace(
+            /\b\w/g,
+            char =>
+                char.toUpperCase()
+        );
+}
+
+
+function capitalize(value) {
+
+    if (!value) {
+
+        return "";
+    }
+
+
+    return (
+        value
+            .charAt(0)
+            .toUpperCase()
+        +
+        value.slice(1)
+    );
+}
+
+
+function escapeHtml(value) {
+
+    return String(
+        value ?? ""
+    )
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+}
+
+
+function $(id) {
+
+    return document.getElementById(
+        id
+    );
+}
+
+</script>
+
+</body>
+
+</html>

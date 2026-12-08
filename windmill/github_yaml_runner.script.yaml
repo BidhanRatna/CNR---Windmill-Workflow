@@ -1,0 +1,31 @@
+summary: ''
+description: ''
+lock: '!inline u/ratn9421/github_yaml_runner.script.lock'
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    branch:
+      type: string
+      description: ''
+      default: main
+      originalType: string
+    repo_name:
+      type: string
+      description: ''
+      default: null
+      originalType: string
+    repo_owner:
+      type: string
+      description: ''
+      default: null
+      originalType: string
+    yaml_path:
+      type: string
+      description: ''
+      default: cnr-job.yaml
+      originalType: string
+  required:
+    - repo_owner
+    - repo_name

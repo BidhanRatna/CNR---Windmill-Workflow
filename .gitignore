@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Flask local files
+instance/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Generated output
+results/
+cnr-smoke-*.out
+cnr-*.out
+slurm-*.out
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Local backups
+*.bak
+*.py.bak

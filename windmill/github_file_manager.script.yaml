@@ -1,0 +1,78 @@
+summary: ''
+description: ''
+lock: '!inline u/ratn9421/github_file_manager.script.lock'
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    action:
+      type: string
+      description: ''
+      default: null
+      originalType: string
+    content:
+      type: string
+      description: ''
+      default: ''
+      originalType: string
+    base:
+      type: string
+      description: ''
+      default: main
+      originalType: string
+    body:
+      type: string
+      description: ''
+      default: ''
+      originalType: string
+    branch:
+      type: string
+      description: ''
+      default: main
+      originalType: string
+    commit_message:
+      type: string
+      description: ''
+      default: Update through CNR Compute
+      originalType: string
+    file_path:
+      type: string
+      description: ''
+      default: ''
+      originalType: string
+    head:
+      type: string
+      description: ''
+      default: ''
+      originalType: string
+    issue_number:
+      type: integer
+      description: ''
+      default: 0
+    pull_number:
+      type: integer
+      description: ''
+      default: 0
+    repo_name:
+      type: string
+      description: ''
+      default: updated-portfolio
+      originalType: string
+    repo_owner:
+      type: string
+      description: ''
+      default: BidhanRatna
+      originalType: string
+    source_branch:
+      type: string
+      description: ''
+      default: main
+      originalType: string
+    title:
+      type: string
+      description: ''
+      default: ''
+      originalType: string
+  required:
+    - action
