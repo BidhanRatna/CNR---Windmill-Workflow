@@ -1,0 +1,19 @@
+summary: Temperatrue Converter
+description: ''
+lock: '!inline u/ratn9421/temperatrue_converter.script.lock'
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    scale:
+      type: string
+      description: ''
+      default: C
+      originalType: string
+    temperature:
+      type: number
+      description: ''
+      default: null
+  required:
+    - temperature
