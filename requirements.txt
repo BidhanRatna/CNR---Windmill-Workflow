@@ -1,7 +1,0 @@
-numpy
-pandas
-torch
-torchvision
-tqdm
-torch-dct
-foolbox

@@ -81,7 +81,7 @@ hpc/
         python_version.sh    Python environment test
 ```
 
-The repository root also contains research workflow examples such as `cnr-smoke.yaml`, `cnr-validation.yaml`, `cnr-multistep.yaml`, and `cnr-job.yaml`.
+The repository root contains YAML workflow examples, including `cnr-smoke.yaml`, `cnr-validation.yaml`, and `cnr-multistep.yaml`.
 
 ## 4. Requirements
 
@@ -124,7 +124,7 @@ source .venv/bin/activate
 pip install flask requests
 ```
 
-The root `requirements.txt` documents dependencies for the original research experiment and is not a complete installation specification for the CNR gateway.
+
 
 Configure a Windmill API token in the terminal.
 
@@ -267,29 +267,7 @@ Two different approved scripts were successfully selected from Windmill and exec
 
 These tests demonstrate dynamic script-name selection without modifying the HPC agent between jobs.
 
-## 10. Original Triangle Attack Workload
-
-The repository originally explored using Windmill to launch a computationally intensive Triangle Attack research workload.
-
-Relevant files include:
-
-- `triangle_attack.py`
-- `cnr-job.yaml`
-- `requirements.txt`
-
-The original reduced test configuration used one model, two adversarial-training epochs, 10 samples and a 2,000-query attack budget.
-
-The expected pretrained weights are located at:
-
-`models/mnist_vgg16.pth`
-
-This model file must be obtained and installed separately if it is not included in the repository.
-
-Expected research outputs include `results/`, `defended_models/` and `checkpoints/`.
-
-The Triangle Attack workload has not been verified as an end-to-end job through the new HPC pull-based agent.
-
-## 11. Current Limitations
+## 10. Current Limitations
 
 The project is a research prototype, not a production-ready, multi-user orchestration system.
 
@@ -305,13 +283,13 @@ Current limitations include:
 - The current configuration uses project-specific Windmill paths and an HPC-specific working directory.
 - The local Flask gateway is intended for development and should not be exposed publicly without production authentication, authorization and deployment controls.
 
-## 12. Recommended Future Development
+## 11. Recommended Future Development
 
 Future development should focus on integrating repository YAML submissions with the HPC mailbox, implementing a durable multi-job queue with atomic claiming and failure recovery, adding Slurm job status reporting, and supporting secure deployment of the HPC agent at a university-approved location.
 
 Additional priorities include configurable paths, automated tests, documented credential provisioning, and multi-user authorization.
 
-## 13. Project Handoff
+## 12. Project Handoff
 
 This repository preserves the source code and examples developed during the Fall 2026 prototype work.
 
