@@ -1,4 +1,4 @@
-k# CNR – Windmill HPC Workflow Orchestration
+# CNR – Windmill HPC Workflow Orchestration
 
 **University of Idaho | Research Computing Proof of Concept**
 

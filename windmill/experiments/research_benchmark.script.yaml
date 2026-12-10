@@ -1,0 +1,26 @@
+summary: ''
+description: ''
+lock: '!inline u/ratn9421/research_benchmark.script.lock'
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    batches:
+      type: integer
+      description: ''
+      default: 12
+    experiment_name:
+      type: string
+      description: ''
+      default: CNR Juniper Benchmark Test
+      originalType: string
+    samples:
+      type: integer
+      description: ''
+      default: 3000000
+    seed:
+      type: integer
+      description: ''
+      default: 42
+  required: []
